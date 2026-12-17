@@ -105,3 +105,11 @@
   .brb small{font-size:9px}
 }
 @media(max-width:1180px){.sl-nav button.on{width:60px}.sl-nav button.on b{display:none}.sl-nav button.on span{display:inline}}
+
+/* Üretim: kendi kalıbımız videosu */
+.pimgs{grid-template-columns:2fr 1fr 1fr 1.3fr}
+.pvid{margin:0;position:relative;background:#fff;border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.pvid video{width:100%;height:100%;object-fit:contain;padding:10px 10px 44px}
+.pvid figcaption{position:absolute;left:12px;bottom:12px;background:var(--red);color:#fff;font:800 12px Barlow;letter-spacing:.06em;padding:6px 11px;border-radius:30px}
+@media(max-width:1000px){.pimgs{grid-template-columns:1fr 1fr}.pimgs img:nth-child(2),.pimgs img:nth-child(3){display:none}}
+@media(max-width:760px){.pimgs{grid-template-columns:1fr;grid-template-rows:auto}.pimgs .pvid{display:grid;height:220px}}
