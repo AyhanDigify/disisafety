@@ -15,7 +15,7 @@
 .hdr.scrolled .wrap.hrow{height:80px}
 .logo img{height:68px;width:auto}
 .hdr.scrolled .logo img{height:58px}
-.brb{gap:10px;padding-left:22px}
+.brb{gap:10px;padding-left:0;border-left:0;flex:1;justify-content:center}
 .brb a{height:64px;padding:6px 14px 5px;flex-direction:column;justify-content:center;gap:3px;min-width:118px}
 .brb img{height:34px;width:auto;max-width:120px;object-fit:contain}
 .brb small{font:800 10px/1 Barlow;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
@@ -96,7 +96,7 @@
 /* Dar ekran: 4 logo düğmesi ikinci satıra iner (logo kaybolmaz) */
 @media(max-width:1180px){
   .hdr .wrap.hrow,.hdr.scrolled .wrap.hrow{height:auto;flex-wrap:wrap;row-gap:10px;padding-top:10px;padding-bottom:12px}
-  .brb{order:3;width:100%;justify-content:center;border-left:0;padding-left:0}
+  .brb{order:3;width:100%;flex:0 0 100%;justify-content:center;border-left:0;padding-left:0}
 }
 @media(max-width:760px){
   .brb{display:flex!important;justify-content:flex-start;overflow-x:auto;gap:8px;scrollbar-width:none}
