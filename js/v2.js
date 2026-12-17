@@ -7,35 +7,38 @@
 const AYAR = {
   /* Üst menü düğmeleri — satır ekle = düğme eklenir, sil = düğme kalkar */
   menu: [
-    { tr: "Darbe Emici Şapka", en: "Bump Caps", link: "category.html", ikon: "cap"     },
-    { tr: "KKD",        en: "PPE",        link: "#kkd",            ikon: "shield"  },
-    { tr: "Tekstil",    en: "Textile",    link: "#tekstil",        ikon: "shirt"   },
-    { tr: "Promosyon",  en: "Promotional",link: "#promosyon",      ikon: "gift"    },
-    { tr: "Üretim",     en: "Production", link: "#uretim",         ikon: "factory" },
-    { tr: "Belgeler",   en: "Documents",  link: "#belgeler",       ikon: "doc"     },
-    { tr: "Kataloglar", en: "Catalogs",   link: "#kataloglar",     ikon: "book"    },
+    { tr: "Darbe Emici Şapka", en: "Bump Caps", link: "darbe-emici-sapka.html", ikon: "cap"     },
+    { tr: "KKD",        en: "PPE",        link: "kkd.html",         ikon: "shield"  },
+    { tr: "Tekstil",    en: "Textile",    link: "tekstil.html",     ikon: "shirt"   },
+    { tr: "Promosyon",  en: "Promotional",link: "promosyon.html",   ikon: "gift"    },
+    { tr: "Üretim",     en: "Production", link: "uretim.html",      ikon: "factory" },
+    { tr: "Belgeler",   en: "Documents",  link: "belgeler.html",    ikon: "doc"     },
+    { tr: "Kataloglar", en: "Catalogs",   link: "kataloglar.html",  ikon: "book"    },
   ],
 
   /* Markalar — logo düğmesi (üst bar) + "Markalarımız" kartları.
      alt = logonun altındaki küçük yazı. sadeceB:true = yalnız Tasarım B'de gösterilir */
   markalar: [
-    { ad: "Shelter", alt: "bump cap", logo: "img/shelter-logo-11.png", gorsel: "img/shelter-8.jpg", link: "category.html?brand=shelter",
+    { ad: "Shelter", alt: "bump cap", logo: "img/shelter-logo-11.png", gorsel: "img/shelter-8.jpg", link: "darbe-emici-sapka.html?marka=shelter",
       tr: "Endüstriyel, dayanıklı klasik seri", en: "Industrial, durable classic line" },
-    { ad: "Lymra",   alt: "bump cap", logo: "img/lymra-logo-cizgisiz.png", gorsel: "img/lymra-tek-neon.jpg", link: "category.html?brand=lymra",
+    { ad: "Lymra",   alt: "bump cap", logo: "img/lymra-logo-cizgisiz.png", gorsel: "img/lymra-tek-neon.jpg", link: "darbe-emici-sapka.html?marka=lymra",
       tr: "Hafif, fileli, reflektifli spor seri", en: "Lightweight, mesh, reflective sport line" },
     { ad: "Houcap",  alt: "petcap",   logo: "img/houcap-logo.png", gorsel: "img/houcap-kare.jpg", link: "houcap.html",
       tr: "Köpekler için ayarlı şapka — yeni seri", en: "Adjustable caps for dogs — new line" },
-    { ad: "Disi Safety", alt: "KKD", logo: "img/disidafety-logo-11.png", gorsel: "img/slider4.webp", link: "#kkd", sadeceB: true,
+    { ad: "Disi Safety", alt: "KKD", logo: "img/disidafety-logo-11.png", gorsel: "img/slider4.webp", link: "kkd.html", sadeceB: true,
       tr: "Baştan ayağa kişisel koruyucu donanım", en: "Head-to-toe personal protective equipment" },
   ],
 
   /* Hızlı işlem düğmeleri (üst şerit) — link "#modal:xxx" = açılır pencere */
   hizli: [
     { tr: "Banka Bilgileri", en: "Bank Details", link: "#modal:banka",     ikon: "bank"  },
-    { tr: "Teklif İste",     en: "Request Quote",link: "#teklif",          ikon: "quote" },
+    { tr: "Teklif İste",     en: "Request Quote",link: "teklif.html",       ikon: "quote" },
     { tr: "Mail Order",      en: "Mail Order",   link: "#modal:mailorder", ikon: "card"  },
-    { tr: "Katalog",         en: "Catalog",      link: "#kataloglar",      ikon: "book"  },
+    { tr: "Katalog",         en: "Catalog",      link: "kataloglar.html",  ikon: "book"  },
   ],
+
+  /* Darbe emici şapka modelleri — [marka, no, görsel] (ana sayfa + Darbe Emici Şapka sayfası) */
+  modeller: [["Shelter","01","img/shelter-11.jpg"],["Shelter","02","img/shelter-333.jpg"],["Shelter","03","img/shelter-4.jpg"],["Shelter","04","img/shelter-5.jpg"],["Shelter","05","img/shelter-6.jpg"],["Shelter","06","img/shelter-7.jpg"],["Shelter","07","img/shelter-8.jpg"],["Shelter","08","img/wa-20.09.01.jpeg"],["Lymra","03","img/lymra-tek-neon.jpg"],["Lymra","04","img/lymra-tek-kirmizi.jpg"]],
 
   /* Banka hesapları — ⚠️ ÖRNEK: gerçek IBAN'lar firmadan gelecek */
   banka: [
@@ -57,7 +60,7 @@ const AYAR = {
     { gorsel: "gen/hero.webp", etiket: { tr: "EN 812 Sertifikalı", en: "EN 812 Certified" },
       baslik: { tr: "Türkiye'den <em>EN 812</em> Darbe Emici Şapka Üreticisi", en: "EN 812 Bump Cap <em>Manufacturer</em> from Türkiye" },
       metin: { tr: "1986'dan beri İstanbul'daki kendi tesisimizde üretim; logolu, özel etiketli ve ihracata hazır.", en: "Produced in our own Istanbul facility since 1986 — custom logo, private label, export ready." },
-      dugme: { tr: "Modelleri İncele", en: "View Models", link: "category.html" } },
+      dugme: { tr: "Modelleri İncele", en: "View Models", link: "darbe-emici-sapka.html" } },
     { gorsel: "img/wa-20.09.01.jpeg", konum: "center 35%", etiket: { tr: "Markalarımız", en: "Our Brands" },
       baslik: { tr: "Shelter · Lymra · <em>Houcap</em> · Disi Safety", en: "Shelter · Lymra · <em>Houcap</em> · Disi Safety" },
       metin: { tr: "Darbe emici şapkadan köpek şapkasına, KKD'den kurumsal tekstile — hepsi tek üreticiden.", en: "From bump caps to dog caps, PPE to corporate textile — all from one manufacturer." },
@@ -65,15 +68,15 @@ const AYAR = {
     { gorsel: "gen/factory.webp", etiket: { tr: "Üretim Gücü", en: "Production" },
       baslik: { tr: "Ayda <em>50.000+</em> şapka, 1.000 m² tesis", en: "<em>50,000+</em> caps a month, 1,000 m² facility" },
       metin: { tr: "Nakış, dikim, montaj ve kalite kontrol aynı çatı altında.", en: "Embroidery, sewing, assembly and QC under one roof." },
-      dugme: { tr: "Üretimi Keşfet", en: "Explore Production", link: "#uretim" } },
+      dugme: { tr: "Üretimi Keşfet", en: "Explore Production", link: "uretim.html" } },
     { gorsel: "img/slider-33.jpg", etiket: { tr: "KKD", en: "PPE" },
       baslik: { tr: "Baştan ayağa <em>iş güvenliği</em> ekipmanı", en: "Head-to-toe <em>safety</em> equipment" },
       metin: { tr: "Baret, gözlük, kulaklık, eldiven ve iş ayakkabısı tek tedarikçiden.", en: "Helmets, eyewear, ear protection, gloves and footwear from one supplier." },
-      dugme: { tr: "KKD Ürünleri", en: "PPE Products", link: "#kkd" } },
+      dugme: { tr: "KKD Ürünleri", en: "PPE Products", link: "kkd.html" } },
     { gorsel: "img/slider2.jpg", konum: "center 30%", etiket: { tr: "Tekstil & Promosyon", en: "Textile & Promo" },
       baslik: { tr: "Kurumsal <em>tekstil</em> ve promosyon", en: "Corporate <em>textile</em> & promotional" },
       metin: { tr: "Polo, sweatshirt, şapka, çanta — firmanızın logosuyla.", en: "Polos, sweatshirts, caps, bags — with your logo." },
-      dugme: { tr: "Tekstili Gör", en: "See Textile", link: "#tekstil" } },
+      dugme: { tr: "Tekstili Gör", en: "See Textile", link: "tekstil.html" } },
   ],
 
   /* Açılış penceresi (duyuru / kutlama / fuar) */
@@ -88,7 +91,7 @@ const AYAR = {
     etiket: { tr: "Duyuru", en: "Announcement" },
     baslik: { tr: "A+A 2027 Düsseldorf'tayız!", en: "Meet us at A+A 2027 Düsseldorf!" },
     metin:  { tr: "Yeni Houcap serimizi standımızda ilk kez tanıtıyoruz. Randevu için bize yazın.", en: "We launch our new Houcap line at our booth. Write to us to book a meeting." },
-    dugme:  { tr: "Randevu Al", en: "Book a Meeting", link: "#teklif" },
+    dugme:  { tr: "Randevu Al", en: "Book a Meeting", link: "teklif.html" },
   },
 };
 
@@ -138,7 +141,7 @@ function banner(kok, opts = {}) {
         <h1>${t(s.baslik)}</h1>
         <p>${t(s.metin)}</p>
         <div class="sl-cta"><a class="btn btn-red" href="${s.dugme.link}">${t(s.dugme)} <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="#teklif">${DIL === "tr" ? "Teklif Al" : "Request a Quote"}</a></div>
+        <a class="btn btn-ghost" href="teklif.html">${DIL === "tr" ? "Teklif Al" : "Request a Quote"}</a></div>
       </div></div>
     </div>`).join("");
   const nav = el.querySelector(".sl-nav");
