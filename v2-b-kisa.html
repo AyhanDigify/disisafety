@@ -358,10 +358,10 @@ footer{margin-top:50px!important;padding:40px 0 24px!important}
 /* Kısa sayfada olmayan bölümler (#uretim, #kkd …) uzun ana sayfaya yönlenir */
 const _yon=l=>(l&&l.startsWith("#")&&!l.startsWith("#modal:")&&!["#teklif","#markalar","#modeller"].includes(l))?"v2-b.html"+l:l;
 AYAR.menu.forEach(m=>m.link=_yon(m.link));AYAR.banner.forEach(b=>b.dugme.link=_yon(b.dugme.link));AYAR.hizli.forEach(h=>h.link=_yon(h.link));AYAR.markalar.forEach(b=>b.link=_yon(b.link));
-const ACIK={menu:{tr:["EN 812 bump cap","Kişisel koruyucu","Kurumsal giyim","Logolu ürünler","Fabrikamız","Sertifika & PDF","PDF & web"],en:["EN 812 bump caps","Protective gear","Corporate wear","Branded items","Our factory","Certificates & PDF","PDF & web"]}};
+const ACIK={menu:{tr:["EN 812 bump cap","Kişisel koruyucu","Kurumsal giyim","Logolu ürünler","Fabrikamız","Sertifika & PDF","Logo uygulamaları","PDF & web"],en:["EN 812 bump caps","Protective gear","Corporate wear","Branded items","Our factory","Certificates & PDF","Logo work","PDF & web"]}};
 const RENK=["#fde8e9","#e3ebf7","#fdf1d8","#e6f1ea"];
 /* Öne çıkan modeller — 01, 02, 03… sırasıyla (marka sonra numara) */
-const MODELLER=[["Shelter","01","img/shelter-11.jpg"],["Shelter","02","img/shelter-333.jpg"],["Shelter","03","img/shelter-4.jpg"],["Shelter","04","img/shelter-5.jpg"],["Shelter","05","img/shelter-6.jpg"],["Shelter","06","img/shelter-7.jpg"],["Shelter","07","img/shelter-8.jpg"],["Shelter","08","img/wa-20.09.01.jpeg"],["Lymra","03","img/lymra-tek-neon.jpg"],["Lymra","04","img/lymra-tek-kirmizi.jpg"]];
+const MODELLER=[["Shelter","01","img/shelter-11.jpg"],["Shelter","02","img/shelter-333.jpg"],["Shelter","03","img/shelter-4.jpg"],["Shelter","04","img/shelter-5.jpg"],["Shelter","05","img/shelter-6.jpg"],["Shelter","06","img/shelter-7.jpg"],["Shelter","07","img/shelter-8.jpg"],["Shelter","08","img/wa-20.09.01.jpeg"],["Lymra","03","img/lymra-tek-neon-logosuz.jpg"],["Lymra","04","img/lymra-tek-kirmizi-logosuz.jpg"]];
 const MARKA_SIRA={Shelter:1,Lymra:2,Houcap:3};
 MODELLER.sort((a,b)=>(MARKA_SIRA[a[0]]-MARKA_SIRA[b[0]])||a[1].localeCompare(b[1]));
 let FILTRE="all";
@@ -372,7 +372,7 @@ function ciz(){
   menuCiz("#menuM",m=>`<a href="${m.link}">${svg(m.ikon)}${t(m)}</a>`);
   menuCiz("#menuF",m=>`<li><a href="${m.link}">${t(m)}</a></li>`);
   document.getElementById("qnav").innerHTML=AYAR.menu.map((m,i)=>`<a href="${m.link}"><span class="i">${svg(m.ikon)}</span><span><b>${t(m)}</b><small>${(ACIK.menu[DIL]||ACIK.menu.tr)[i]||""}</small></span></a>`).join("");
-  markaCiz("#brands",(b,i)=>`<a class="br rv in" href="${b.link}" style="--c:${RENK[i%4]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad} ${b.alt}" loading="lazy" style="object-position:${b.konum||"center"}"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div>${b.ad==="Houcap"?`<span class="new">${DIL==="tr"?"YENİ":"NEW"}</span>`:""}</div><p>${t(b)}</p><span class="go">→</span></a>`);
+  markaCiz("#brands",(b,i)=>`<a class="br rv in" href="${b.link}" style="--c:${RENK[i%4]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad} ${b.alt}" loading="lazy" style="object-position:${b.konum||"center"}"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div>${b.ad==="Houcap"?`<span class="new">${DIL==="tr"?"YENİ":"NEW"}</span>`:""}</div><p>${t(b)}</p>${b.siper?`<span class="spr">${DIL==="tr"?"Siper":"Peak"} 3 · 5 · 8 cm</span>`:""}<span class="go">→</span></a>`);
   document.getElementById("pgrid").innerHTML=MODELLER.filter(m=>FILTRE==="all"||FILTRE===m[0]).slice(0,5).map(m=>`<a class="pc${FILTRE!=="all"&&FILTRE!==m[0]?" hide":""}" data-b="${m[0]}" href="product.html?id=${m[0].toLowerCase()}-${m[1]}"><div class="ph"><img src="${m[2]}" alt="${m[0]} ${m[1]}" loading="lazy"><em>EN 812</em><span class="no">${m[1]}</span></div><div class="bd"><div><small>${m[0]}®</small><h4>${m[0]} ${m[1]}</h4></div><span class="q">→</span></div></a>`).join("")+(FILTRE==="Houcap"?`<p style="grid-column:1/-1;color:var(--mut);padding:30px 0">${DIL==="tr"?"Houcap köpek şapkaları → <a href=houcap.html style=color:#fff;text-decoration:underline>Houcap sayfası</a>":"Houcap dog caps → <a href=houcap.html style=color:#fff;text-decoration:underline>Houcap page</a>"}</p>`:"");
   banner("#hero");
 }

@@ -141,7 +141,7 @@ S["darbe-emici-sapka"] = dict(
 </div></section>
 
 <section><div class="wrap ikili">
-  <div class="gr2 rv"><a href="img/siper-boylari.jpg" data-lb="img/siper-boylari.jpg"><img src="img/siper-boylari.jpg" alt="3, 5 ve 8 cm siper boyları" loading="lazy"></a></div>
+  <div class="gr2 rv"><a href="img/siper-uzunluklari.jpg" data-lb="img/siper-uzunluklari.jpg"><img src="img/siper-uzunluklari.jpg" alt="3, 5 ve 8 cm siper boyları" loading="lazy"></a></div>
   <div class="rv"><span class="pill" data-en="Peak lengths">Siper boyları</span><h2 data-en="3, 5 or 8 cm peak">3, 5 veya 8 cm siper</h2>
     <p data-en="Every model can be produced with a short, medium or long peak — choose by working area and field of view.">Her model kısa, orta veya uzun siperle üretilebilir — çalışma alanına ve görüş ihtiyacına göre seçin.</p>
     <ul class="liste"><li data-en="3 cm — short peak, wide upward view">3 cm — kısa siper, yukarı geniş görüş</li><li data-en="5 cm — medium peak">5 cm — orta siper</li><li data-en="8 cm — long peak, sun and glare protection">8 cm — uzun siper, güneş ve parlamaya karşı</li></ul>
@@ -165,7 +165,7 @@ S["darbe-emici-sapka"] = dict(
 </div></div></section>
 ''' + cta_band(),
     js='''const RENK=["#fde8e9","#e3ebf7","#fdf1d8"];
-function seriCiz(){document.getElementById("brands3").innerHTML=AYAR.markalar.filter(b=>b.ad!=="Disi Safety").map((b,i)=>`<a class="br rv in" href="${b.ad==="Houcap"?b.link:"#modeller"}" data-m="${b.ad}" style="--c:${RENK[i%3]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad}" loading="lazy"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div></div><p>${t(b)}</p><span class="go">→</span></a>`).join("")}
+function seriCiz(){document.getElementById("brands3").innerHTML=AYAR.markalar.filter(b=>b.ad!=="Disi Safety").map((b,i)=>`<a class="br rv in" href="${b.ad==="Houcap"?b.link:"#modeller"}" data-m="${b.ad}" style="--c:${RENK[i%3]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad}" loading="lazy"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div></div><p>${t(b)}</p>${b.siper?`<span class="spr">${DIL==="tr"?"Siper":"Peak"} 3 · 5 · 8 cm</span>`:""}<span class="go">→</span></a>`).join("")}
 seriCiz();const _d=document.querySelector(".dil");_d&&_d.addEventListener("click",()=>setTimeout(seriCiz));
 document.getElementById("brands3").addEventListener("click",e=>{const a=e.target.closest("[data-m]");if(!a||a.dataset.m==="Houcap")return;document.querySelector(`#chips [data-f="${a.dataset.m}"]`)?.click()});''')
 
@@ -431,6 +431,40 @@ S["teklif"] = dict(
   <div class="harita rv"><iframe src="https://maps.google.com/maps?q=Ferah%20Yolu%20Sokak%206%20%C3%9Csk%C3%BCdar%20%C4%B0stanbul&z=15&output=embed" title="Harita" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>
 ''',
+)
+
+
+# ---------- REFERANSLAR ----------
+def lb(yol, alt=""):
+    return f'<a href="{yol}" data-lb="{yol}"><img src="{yol}" alt="{e(alt)}" loading="lazy"></a>'
+
+FOY = [("foy-shl01", "Shelter SHL 01"), ("foy-shl01-kisa", "Shelter SHL 01 · 3 cm"), ("foy-shl02", "Shelter SHL 02"), ("foy-shl03", "Shelter SHL 03"),
+       ("foy-shl04", "Shelter 04"), ("foy-shl05", "Shelter SHL 05"), ("foy-shl07", "Shelter SHL 07"), ("foy-lymra", "Lymra")]
+KMP = [("kmp-yelek-sapka", "İkaz yelekleri ve darbe emici şapkalar"), ("kmp-ikaz", "İkaz ve yönetici yelekleri"), ("kmp-kislik", "Kışlık iş aksesuarları"), ("kmp-boyunluk", "Boyunluk")]
+S["referanslar"] = dict(
+    baslik="Referanslar — Kurumsal Logo Uygulamaları · Disi Safety",
+    govde=phero("Referanslar", "References", "Referanslarımız", "Our references",
+                "Kurumsal <em>logo</em> uygulamaları", "Corporate <em>logo</em> work",
+                "Logo nakış ve baskı uygulamalı darbe emici şapka üretimi — sanayi, otomotiv ve havacılık firmaları için yaptığımız çalışmalardan örnekler.",
+                "Bump caps with embroidered and printed logos — examples of our work for industrial, automotive and aviation companies.",
+                "img/referans/ref-logo-2.jpg", TEKLIF_BTN)
+    + f'''
+<section><div class="wrap">
+  {sh("Logo uygulamaları", "Logo work", "Markanız şapkanızda", "Your brand on your cap", "Nakış veya baskı; firmanızın renkleriyle.", "Embroidered or printed, in your company colours.")}
+  <a class="refbig rv" href="img/referans/ref-logo-uygulamalari.jpg" data-lb="img/referans/ref-logo-uygulamalari.jpg"><img src="img/referans/ref-logo-uygulamalari.jpg" alt="Kurumsal logo nakış ve baskı uygulamalı darbe emici şapka örnekleri" loading="lazy"></a>
+  <div class="galeri g2" style="margin-top:14px">{"".join(lb(f"img/referans/ref-logo-{i}.jpg", "Logo uygulaması") for i in range(1, 5))}</div>
+</div></section>
+
+<section class="sec-w"><div class="wrap">
+  {sh("Örnek çalışmalar", "Sample work", "Model föyleri", "Model sheets", "Her model için renk seçenekleri, iç kabuk ve koli bilgisiyle hazırladığımız tanıtım föyleri.", "Product sheets for each model with colour options, inner shell and carton details.")}
+  <div class="galeri foy">{"".join(lb(f"img/referans/{a}.jpg", b) for a, b in FOY)}</div>
+</div></section>
+
+<section><div class="wrap">
+  {sh("Kampanyalar", "Campaigns", "Kampanya çalışmaları", "Campaign work")}
+  <div class="galeri foy">{"".join(lb(f"img/referans/{a}.jpg", b) for a, b in KMP)}</div>
+</div></section>
+''' + cta_band("Sizin logonuzla da yapalım", "Let us make it with your logo", "Logonuzu gönderin, numune görselini hazırlayalım.", "Send your logo and we prepare a sample visual."),
 )
 
 

@@ -148,7 +148,7 @@
 <script>window.TASARIM_B=true</script>
 <script src="js/v2.js"></script>
 <script>
-const ACIK={menu:{tr:["EN 812 bump cap","Kişisel koruyucu","Kurumsal giyim","Logolu ürünler","Fabrikamız","Sertifika & PDF","PDF & web"],en:["EN 812 bump caps","Protective gear","Corporate wear","Branded items","Our factory","Certificates & PDF","PDF & web"]}};
+const ACIK={menu:{tr:["EN 812 bump cap","Kişisel koruyucu","Kurumsal giyim","Logolu ürünler","Fabrikamız","Sertifika & PDF","Logo uygulamaları","PDF & web"],en:["EN 812 bump caps","Protective gear","Corporate wear","Branded items","Our factory","Certificates & PDF","Logo work","PDF & web"]}};
 const RENK=["#fde8e9","#e3ebf7","#fdf1d8","#e6f1ea"];
 /* Öne çıkan modeller — 01, 02, 03… sırasıyla (marka sonra numara) */
 const MODELLER=AYAR.modeller.slice();
@@ -162,7 +162,7 @@ function ciz(){
   menuCiz("#menuM",m=>`<a href="${m.link}">${svg(m.ikon)}${t(m)}</a>`);
   menuCiz("#menuF",m=>`<li><a href="${m.link}">${t(m)}</a></li>`);
   document.getElementById("qnav").innerHTML=AYAR.menu.map((m,i)=>`<a href="${m.link}"><span class="i">${svg(m.ikon)}</span><span><b>${t(m)}</b><small>${(ACIK.menu[DIL]||ACIK.menu.tr)[i]||""}</small></span></a>`).join("");
-  markaCiz("#brands",(b,i)=>`<a class="br rv in" href="${b.link}" style="--c:${RENK[i%4]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad} ${b.alt}" loading="lazy" style="object-position:${b.konum||"center"}"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div>${b.ad==="Houcap"?`<span class="new">${DIL==="tr"?"YENİ":"NEW"}</span>`:""}</div><p>${t(b)}</p><span class="go">→</span></a>`);
+  markaCiz("#brands",(b,i)=>`<a class="br rv in" href="${b.link}" style="--c:${RENK[i%4]}"><div class="vis"><img src="${b.gorsel}" alt="${b.ad} ${b.alt}" loading="lazy" style="object-position:${b.konum||"center"}"></div><div class="mk"><div><h3 lang="en">${b.ad}</h3><span class="sub">${b.alt}</span></div>${b.ad==="Houcap"?`<span class="new">${DIL==="tr"?"YENİ":"NEW"}</span>`:""}</div><p>${t(b)}</p>${b.siper?`<span class="spr">${DIL==="tr"?"Siper":"Peak"} 3 · 5 · 8 cm</span>`:""}<span class="go">→</span></a>`);
   document.getElementById("pgrid").innerHTML=MODELLER.map(m=>`<a class="pc${FILTRE!=="all"&&FILTRE!==m[0]?" hide":""}" data-b="${m[0]}" href="product.html?id=${m[0].toLowerCase()}-${m[1]}"><div class="ph"><img src="${m[2]}" alt="${m[0]} ${m[1]}" loading="lazy"><em>EN 812</em><span class="no">${m[1]}</span></div><div class="bd"><div><small>${m[0]}®</small><h4>${m[0]} ${m[1]}</h4></div><span class="q">→</span></div></a>`).join("")+(FILTRE==="Houcap"?`<p style="grid-column:1/-1;color:var(--mut);padding:30px 0">${DIL==="tr"?"Houcap köpek şapkaları → <a href=houcap.html style=color:#fff;text-decoration:underline>Houcap sayfası</a>":"Houcap dog caps → <a href=houcap.html style=color:#fff;text-decoration:underline>Houcap page</a>"}</p>`:"");
   document.getElementById("kgrid").innerHTML=AYAR.kataloglar.map(k=>`<a class="kc rv in" href="${k.link}" target="_blank" rel="noopener"><div class="kv" style="background-image:url(${k.gorsel})"></div><div class="kb"><span class="tag">${k.tur==="pdf"?"PDF":"WEB"}</span><h3>${t(k.ad)}</h3><p>${t(k.alt)}</p><span class="btn btn-red">${k.tur==="pdf"?(DIL==="tr"?"Kataloğu Aç ↓":"Open Catalog ↓"):(DIL==="tr"?"Siteye Git ↗":"Visit Site ↗")}</span></div></a>`).join("");
   banner("#hero");

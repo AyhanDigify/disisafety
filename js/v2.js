@@ -13,15 +13,16 @@ const AYAR = {
     { tr: "Promosyon",  en: "Promotional",link: "promosyon.html",   ikon: "gift"    },
     { tr: "Üretim",     en: "Production", link: "uretim.html",      ikon: "factory" },
     { tr: "Belgeler",   en: "Documents",  link: "belgeler.html",    ikon: "doc"     },
+    { tr: "Referanslar", en: "References", link: "referanslar.html", ikon: "star"  },
     { tr: "Kataloglar", en: "Catalogs",   link: "kataloglar.html",  ikon: "book"    },
   ],
 
   /* Markalar — logo düğmesi (üst bar) + "Markalarımız" kartları.
      alt = logonun altındaki küçük yazı. sadeceB:true = yalnız Tasarım B'de gösterilir */
   markalar: [
-    { ad: "Shelter", alt: "bump cap", logo: "img/shelter-logo-11.png", gorsel: "img/shelter-8.jpg", link: "darbe-emici-sapka.html?marka=shelter",
+    { ad: "Shelter", alt: "bump cap", logo: "img/shelter-logo-11.png", gorsel: "img/shelter-8.jpg", siper: true, link: "darbe-emici-sapka.html?marka=shelter",
       tr: "Endüstriyel, dayanıklı klasik seri", en: "Industrial, durable classic line" },
-    { ad: "Lymra",   alt: "bump cap", logo: "img/lymra-logo-cizgisiz.png", gorsel: "img/lymra-tek-neon.jpg", link: "darbe-emici-sapka.html?marka=lymra",
+    { ad: "Lymra",   alt: "bump cap", logo: "img/lymra-logo-cizgisiz.png", gorsel: "img/lymra-tek-neon-logosuz.jpg", siper: true, link: "darbe-emici-sapka.html?marka=lymra",
       tr: "Hafif, fileli, reflektifli spor seri", en: "Lightweight, mesh, reflective sport line" },
     { ad: "Houcap",  alt: "petcap",   logo: "img/houcap-logo.png", gorsel: "img/houcap-kare.jpg", link: "houcap.html",
       tr: "Köpekler için ayarlı şapka — yeni seri", en: "Adjustable caps for dogs — new line" },
@@ -38,7 +39,7 @@ const AYAR = {
   ],
 
   /* Darbe emici şapka modelleri — [marka, no, görsel] (ana sayfa + Darbe Emici Şapka sayfası) */
-  modeller: [["Shelter","01","img/shelter-11.jpg"],["Shelter","02","img/shelter-333.jpg"],["Shelter","03","img/shelter-4.jpg"],["Shelter","04","img/shelter-5.jpg"],["Shelter","05","img/shelter-6.jpg"],["Shelter","06","img/shelter-7.jpg"],["Shelter","07","img/shelter-8.jpg"],["Shelter","08","img/wa-20.09.01.jpeg"],["Lymra","03","img/lymra-tek-neon.jpg"],["Lymra","04","img/lymra-tek-kirmizi.jpg"]],
+  modeller: [["Shelter","01","img/shelter-11.jpg"],["Shelter","02","img/shelter-333.jpg"],["Shelter","03","img/shelter-4.jpg"],["Shelter","04","img/shelter-5.jpg"],["Shelter","05","img/shelter-6.jpg"],["Shelter","06","img/shelter-7.jpg"],["Shelter","07","img/shelter-8.jpg"],["Shelter","08","img/wa-20.09.01.jpeg"],["Lymra","03","img/lymra-tek-neon-logosuz.jpg"],["Lymra","04","img/lymra-tek-kirmizi-logosuz.jpg"]],
 
   /* Banka hesapları — ⚠️ ÖRNEK: gerçek IBAN'lar firmadan gelecek */
   banka: [
@@ -109,6 +110,7 @@ const IKON = {
   bank: '<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
   card: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
   quote: '<path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
+  star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
 };
 const svg = (k, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${IKON[k] || ""}</svg>`;
